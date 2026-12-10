@@ -422,13 +422,13 @@ static void menu_display_arrow(unsigned short *framebuffer, int y_start, int x_s
 		const char *title;
 
 		if (index < 22) {
-			title = "Select Game & Watch";
+			title = "Select Game & Watch Game";
 			}
 		else if (index < 30) {
-			title = "Select Tronica";
+			title = "Select Tronica Game";
 		}
 		else {
-			title = "Select Elektornika";
+			title = "Select Elektronika Game";
 		}		
 		int text_width = 8 * strlen(title);
 		int text_height = 16;	
