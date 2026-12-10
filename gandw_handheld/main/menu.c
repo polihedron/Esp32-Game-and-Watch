@@ -414,11 +414,23 @@ static void menu_display_arrow(unsigned short *framebuffer, int y_start, int x_s
 
 		return offset;
 	}
-
-	static void menu_display_top_section(unsigned short *framebuffer, uint16_t bar_color, Game game)
+	
+	
+	static void menu_display_top_section(unsigned short *framebuffer, uint16_t bar_color, Game game, int index)
 	{
 		
-		int text_width = 8 * 19;
+		const char *title;
+
+		if (index < 22) {
+			title = "Select Game & Watch";
+			}
+		else if (index < 30) {
+			title = "Select Tronica";
+		}
+		else {
+			title = "Select Elektornika";
+		}		
+		int text_width = 8 * strlen(title);
 		int text_height = 16;	
 		int y_start = 3;
 		int x_start = (GW_SCREEN_WIDTH - text_width) / 2;
@@ -444,9 +456,10 @@ static void menu_display_arrow(unsigned short *framebuffer, int y_start, int x_s
 			
 		}
 
-		menu_display_text(framebuffer, "Select Game & Watch", y_start, x_start, game.text_color, bar_color);
+		menu_display_text(framebuffer, title, y_start, x_start, game.text_color, bar_color);
 		
 	}
+
 
 	static void menu_display_bottom_section(unsigned short *framebuffer, uint16_t bar_color, Game game)
 	{
@@ -568,7 +581,7 @@ static void menu_display_arrow(unsigned short *framebuffer, int y_start, int x_s
 		
 		menu_display_arrow(framebuffer, arrow_y, arrow2_x, (index == game_count - 1) ? disabled_color : bar_color, menu_bg_color, false);
 		
-		menu_display_top_section(framebuffer, bar_color, game);
+		menu_display_top_section(framebuffer, bar_color, game, index);
 		
 		menu_display_bottom_section(framebuffer, bar_color, game);
 		
